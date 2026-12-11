@@ -18,7 +18,7 @@ class HomeController extends Controller
     {
         $sliders = Slider::where('is_active', true)->orderBy('order')->get();
         $campaigns = Campaign::with('category')->latest()->take(6)->get();
-        $totalDonasi = Donation::where('status', 'success')->sum('amount');
+        $totalDonasi = Donation::where('status', Donation::STATUS_SUCCESS)->sum('amount');
         $totalDonatur = Donatur::count();
         $totalCampaign = Campaign::count();
 
@@ -42,7 +42,7 @@ class HomeController extends Controller
             $query->where('title', 'like', '%'.$search.'%');
         }
 
-        $campaigns = $query->latest()->paginate(9);
+        $campaigns = $query->latest()->paginate(9)->withQueryString();
 
         return view('public.campaigns', compact('campaigns', 'categories'));
     }
