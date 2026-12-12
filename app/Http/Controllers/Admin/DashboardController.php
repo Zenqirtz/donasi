@@ -23,7 +23,7 @@ class DashboardController extends Controller
         $campaigns = Campaign::count();
 
         // donations total success
-        $donations = Donation::where('status', 'success')->sum('amount');
+        $donations = Donation::where('status', Donation::STATUS_SUCCESS)->sum('amount');
 
         // donations pending count
         $donationsPending = Donation::where('status', 'pending')->count();
