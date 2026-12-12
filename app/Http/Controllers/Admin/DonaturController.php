@@ -21,7 +21,8 @@ class DonaturController extends Controller
             });
         })
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.donatur.index', compact('donaturs'));
     }
