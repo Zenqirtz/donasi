@@ -50,7 +50,7 @@ class DonationController extends Controller
             $query->whereDate('created_at', '<=', $request->date_to);
         }
 
-        $donations = $query->latest()->paginate(10);
+        $donations = $query->latest()->paginate(10)->withQueryString();
         $totalSuccess = Donation::where('status', Donation::STATUS_SUCCESS)->sum('amount');
         $totalPending = Donation::where('status', 'pending')->count();
 
